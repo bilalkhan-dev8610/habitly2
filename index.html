@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Habitly - Build better habits, one day at a time.">
+
+    <title>Habitly - Build Better Habits</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/week2.css">
+    <script defer src="assets/js/habitly.js"></script>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="header">
+
+        <div class="container header-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🌱</span>
+                <span>Habitly</span>
+            </a>
+
+            <nav class="navigation" aria-label="Main navigation">
+
+                <a href="index.html" class="nav-link active" aria-current="page">
+                    Dashboard
+                </a>
+
+                <a href="habits.html" class="nav-link">
+                    My Habits
+                </a>
+
+                <a href="progress.html" class="nav-link">
+                    Progress
+                </a>
+
+                <a href="about.html" class="nav-link">
+                    About
+                </a>
+
+            </nav>
+
+            <div class="header-date" id="today"></div>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <div class="container">
+
+            <!-- Welcome Section -->
+
+            <section class="welcome-section">
+
+                <div>
+                    <p class="welcome-label">YOUR PERSONAL HABIT TRACKER</p>
+
+                    <h1>Build better habits, one day at a time.</h1>
+
+                    <p class="welcome-description">
+                        Small steps every day lead to big changes.
+                        Keep showing up for yourself!
+                    </p>
+                </div>
+
+                <div class="welcome-emoji">
+                    🌿
+                </div>
+
+            </section>
+
+
+            <aside class="quote-card" aria-label="Daily quote">
+                <p class="section-label">DAILY QUOTE</p>
+                <blockquote id="quote">Small steps every day lead to big changes.</blockquote>
+                <p id="author">Habitly</p>
+            </aside>
+
+            <section class="stats-section" aria-labelledby="stats-heading">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">YOUR OVERVIEW</p>
+                        <h2 id="stats-heading">Today's Summary</h2>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <!-- Stat 1 -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">✅</div>
+
+                        <p class="stat-title">Done Today</p>
+
+                        <h3 id="done">—</h3>
+
+                        <p class="stat-description">
+                            Habits completed today
+                        </p>
+
+                    </article>
+
+
+                    <!-- Stat 2 -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">🔥</div>
+
+                        <p class="stat-title">Best Streak</p>
+
+                        <h3 id="best">—</h3>
+
+                        <p class="stat-description">
+                            Your longest streak
+                        </p>
+
+                    </article>
+
+
+                    <!-- Stat 3 -->
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon">📈</div>
+
+                        <p class="stat-title">This Week</p>
+
+                        <h3 id="rate">—</h3>
+
+                        <p class="stat-description">
+                            Weekly completion rate
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================= HABIT CARDS ================= -->
+
+            <section class="habits-section" aria-labelledby="habits-heading">
+
+                <div class="section-heading">
+
+                    <div>
+                        <p class="section-label">STAY CONSISTENT</p>
+                        <h2 id="habits-heading">Your Daily Habits</h2>
+                    </div>
+
+                    <a href="habits.html" class="view-all-link">
+                        View All →
+                    </a>
+
+                </div>
+
+
+                <form id="add-habit">
+                    <label for="habit-name">New habit</label>
+                    <div class="form-row">
+                        <input id="habit-name" name="habit" maxlength="80" required placeholder="e.g. Walk for 15 minutes">
+                        <button type="submit">Add habit</button>
+                    </div>
+                </form>
+                <p id="habit-status" role="status"></p>
+                <div class="habits-grid" id="habit-list"></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container footer-container">
+
+            <p>
+                Built with the CodGen Frontend Internship |
+                <a href="https://codgen.in">codgen.in</a>
+            </p>
+
+            <p class="footer-note">
+                Small habits. Big transformations. 🌱
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+:root { font-family: Inter, system-ui, sans-serif; color: #213f33; background: #f7f9f5; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.container { width: min(1080px, 92%); margin-inline: auto; }
+.header, .footer { background: white; border-block: 1px solid #dde5dc; }
+.header-container, .footer-container, .section-heading, .habit-card-top, .welcome-section {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.header-container { padding-block: 1rem; }
+a { color: #276944; }
+.logo { font-size: 1.45rem; font-weight: 800; text-decoration: none; }
+.navigation { display: flex; gap: .25rem; flex-wrap: wrap; }
+.nav-link { padding: .55rem .7rem; text-decoration: none; border-radius: .5rem; }
+.nav-link.active, .nav-link:hover { background: #e7f1df; }
+.main-content { padding-block: 2rem 3rem; }
+.welcome-section { padding: clamp(1.5rem, 5vw, 3.4rem); background: #deecd3; border-radius: 1.2rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.055em; max-width: 17em; margin: .65rem 0; line-height: 1.05; }
+h2 { letter-spacing: -.04em; margin: .4rem 0 1rem; }
+.welcome-emoji { font-size: 3.4rem; }
+.welcome-label, .section-label { font-size: .72rem; letter-spacing: .13em; font-weight: 750; }
+p { line-height: 1.5; }
+.stats-section, .habits-section { margin-top: 2rem; }
+.stats-grid, .habits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 1rem; }
+.stat-card, .habit-card { background: white; border: 1px solid #d7e0d4; padding: 1.3rem; border-radius: 1rem; min-width: 0; }
+.stat-card h3 { font-size: 1.85rem; margin: .4rem 0; }
+.stat-title, .stat-description { margin: .4rem 0; }
+.stat-description, .header-date, .footer { color: #4f6357; font-size: .875rem; }
+.habit-icon, .stat-icon { font-size: 1.6rem; }
+.streak-badge { font-size: .8rem; }
+@media (max-width: 660px) {
+    .header-date, .welcome-emoji { display: none; }
+    .navigation { width: 100%; }
+    .nav-link { padding-inline: .55rem; }
+}

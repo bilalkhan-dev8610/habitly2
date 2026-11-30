@@ -1,0 +1,14 @@
+.quote-card { margin: 1rem 0; padding: 1rem 1.4rem; border-left: 4px solid #708e50; background: #eff4e9; color: #263e2a; border-radius: .6rem; }
+.quote-card p { margin: 0; }
+.quote-card blockquote { margin: .5rem 0; font: italic 1.25rem/1.45 Georgia, serif; }
+#author { font-size: .85rem; }
+#add-habit label { display: block; font-weight: 650; margin: .7rem 0 .35rem; }
+.form-row, .habit-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.form-row input { flex: 1 1 15rem; min-width: 0; padding: .7rem; border: 1px solid #95a99c; border-radius: .5rem; font: inherit; }
+.form-row button, .habit-actions button { cursor: pointer; font: inherit; border: 1px solid transparent; padding: .55rem .85rem; border-radius: .5rem; background: #285b40; color: white; }
+.habit-actions .delete-button { color: #81382c; background: white; border-color: #dbccc5; }
+.habit-actions button[aria-pressed="true"] { background: #dcead5; color: #20462e; }
+#habit-list .habit-card { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.habit-actions { margin-top: auto; }
+#habit-status:empty { margin-block: .5rem; }
+:focus-visible { outline: 3px solid #aa6829; outline-offset: 3px; }

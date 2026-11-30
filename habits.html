@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Habits | Habitly</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/week2.css">
+    <script defer src="assets/js/habitly.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">🌱 Habitly</a>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="habits.html" class="nav-link active" aria-current="page">My Habits</a>
+                <a href="progress.html" class="nav-link">Progress</a>
+                <a href="about.html" class="nav-link">About</a>
+            </nav>
+
+            <span class="header-date">My Daily Routine</span>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="welcome-section">
+                <div>
+                    <p class="welcome-label">YOUR ROUTINE</p>
+                    <h1>My Daily Habits</h1>
+                    <p class="welcome-description">
+                        Every small action makes a difference.
+                    </p>
+                </div>
+            </section>
+
+            <section class="habits-section">
+                <h2>All Your Habits</h2>
+                <form id="add-habit">
+                    <label for="habit-name">New habit</label>
+                    <div class="form-row">
+                        <input id="habit-name" name="habit" maxlength="80" required placeholder="e.g. Walk for 15 minutes">
+                        <button type="submit">Add habit</button>
+                    </div>
+                </form>
+                <p id="habit-status" role="status"></p>
+                <div class="habits-grid" id="habit-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <p>Built with the CodGen Frontend Internship | <a href="https://codgen.in">codgen.in</a></p>
+        </div>
+    </footer>
+
+</body>
+</html>
