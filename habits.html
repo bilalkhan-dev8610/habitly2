@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/week2.css">
     <script defer src="assets/js/habitly.js"></script>
+    <link rel="stylesheet" href="assets/css/week3.css">
 </head>
 <body>
 
@@ -47,6 +48,11 @@
                     </div>
                 </form>
                 <p id="habit-status" role="status"></p>
+                <div id="habit-filters" role="group" aria-label="Filter habits">
+                    <button type="button" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" data-filter="done" aria-pressed="false">Done today</button>
+                    <button type="button" data-filter="pending" aria-pressed="false">Pending</button>
+                </div>
                 <div class="habits-grid" id="habit-list"></div>
             </section>
         </div>

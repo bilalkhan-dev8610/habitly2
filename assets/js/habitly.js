@@ -36,29 +36,27 @@ function element(tag, className, text) {
     node.textContent = text;
     return node;
 }
-function runs(dates) {
-    let previous = "";
-    let length = 0;
-    let best = 0;
-    for (const day of [...dates].sort()) {
-        const yesterday = daysAgo(1, new Date(day + "T12:00:00"));
-        length = previous === yesterday ? length + 1 : 1;
-        best = Math.max(best, length);
-        previous = day;
+function calculateStreak(completedDates, now = new Date()) {
+    const completed = new Set(completedDates);
+    let offset = completed.has(dayKey(now)) ? 0 : 1;
+    let streak = 0;
+    while (completed.has(daysAgo(offset, now))) {
+        streak++;
+        offset++;
     }
-    return { best, current: previous >= daysAgo(1) ? length : 0 };
+    return streak;
 }
-function habitCard(habit) {
+function habitCard(habit, now) {
     const card = element("article", "habit-card", "");
     card.dataset.id = habit.id;
     const top = element("div", "habit-card-top", "");
-    const streak = runs(habit.dates).current;
+    const streak = calculateStreak(habit.dates, now);
     top.append(element("span", "habit-icon", habit.icon),
         element("span", "streak-badge", "🔥 " + streak + (streak === 1 ? " day" : " days")));
     card.append(top, element("h3", "", habit.name));
     if (habit.description) card.append(element("p", "", habit.description));
     const actions = element("div", "habit-actions", "");
-    const done = habit.dates.includes(dayKey());
+    const done = habit.dates.includes(dayKey(now));
     const toggle = element("button", "complete-button", done ? "✓ Completed" : "Complete");
     toggle.dataset.action = "toggle";
     toggle.setAttribute("aria-pressed", String(done));
@@ -70,33 +68,106 @@ function habitCard(habit) {
     card.append(actions);
     return card;
 }
-function render(habits) {
-    if (byId("today")) byId("today").textContent = new Date().toLocaleDateString("en-IN", {dateStyle: "full"});
-    const list = byId("habit-list");
-    if (list) {
-        list.replaceChildren(...habits.map(habitCard));
-        if (!habits.length) list.append(element("p", "", "Add your first habit above to start tracking."));
-    }
-    if (!byId("done")) return;
-    const now = new Date();
-    const today = dayKey(now);
-    const done = habits.filter(h => h.dates.includes(today)).length;
-    byId("done").textContent = done + "/" + habits.length;
-    const best = habits.reduce((n, h) => Math.max(n, runs(h.dates).best), 0);
-    byId("best").textContent = best + (best === 1 ? " day" : " days");
-    // Count eligible habit-days from Monday through today.
-    let possible = 0;
-    let completed = 0;
-    for (let offset = 0; offset <= (now.getDay() + 6) % 7; offset++) {
-        const day = daysAgo(offset, now);
-        for (const habit of habits) {
-            if (day < habit.created) continue;
-            possible++;
-            if (habit.dates.includes(day)) completed++;
-        }
-    }
-    byId("rate").textContent = (possible ? Math.round(100 * completed / possible) : 0) + "%";
+function percentage(count, total) {
+    return total ? Math.round(100 * count / total) : 0;
 }
+function weeklyTotals(habits, now) {
+    return Array.from({length: 7}, (_, index) => {
+        const key = daysAgo(6 - index, now);
+        const count = habits.filter(habit => habit.dates.includes(key)).length;
+        return {key, count, percent: percentage(count, habits.length)};
+    });
+}
+let selectedChartDay = "";
+function renderChart(week, total) {
+    const dateLabel = (key, options) =>
+        new Date(key + "T12:00:00").toLocaleDateString("en-GB", options);
+    const rangeOptions = {day: "numeric", month: "short"};
+    byId("chart-range").textContent = dateLabel(week[0].key, rangeOptions) + " – " +
+        dateLabel(week[6].key, rangeOptions);
+    const bars = week.map(({key, count, percent}, index) => {
+        const today = index === 6;
+        const column = element("li", today ? "chart-day is-today" : "chart-day", "");
+        const weekday = dateLabel(key, {weekday: "short"});
+        const button = element("button", "chart-button", "");
+        button.type = "button";
+        button.dataset.day = key;
+        const fullDate = dateLabel(key, {weekday: "long", month: "short", day: "numeric"});
+        const detail = fullDate + " · " + count + " of " + total + " habits completed (" + percent + "%)";
+        button.setAttribute("aria-label", detail);
+        function selectDay() {
+            selectedChartDay = key;
+            byId("chart-detail").textContent = detail;
+            for (const item of byId("chart-bars").querySelectorAll("button")) {
+                item.setAttribute("aria-pressed", String(item.dataset.day === key));
+            }
+        }
+        button.addEventListener("focus", selectDay);
+        button.addEventListener("click", selectDay);
+        const track = element("span", "bar-track", "");
+        const fill = element("span", "bar-fill", "");
+        fill.style.height = percent + "%";
+        track.append(fill);
+        button.append(element("strong", "bar-value", percent + "%"), track,
+            element("span", "bar-label", weekday));
+        if (today) button.append(element("small", "today-label", "Today"));
+        column.append(button);
+        return column;
+    });
+    const chart = byId("chart-bars");
+    const hadFocus = chart.contains(document.activeElement);
+    chart.replaceChildren(...bars);
+    const selection = chart.querySelector('[data-day="' + selectedChartDay + '"]') || bars[6].firstChild;
+    selection.click();
+    if (hadFocus) selection.focus();
+}
+let selectedFilter = "all";
+function renderList(habits, now) {
+    const today = dayKey(now);
+    const visible = habits.filter(habit => selectedFilter === "all" ||
+        habit.dates.includes(today) === (selectedFilter === "done"));
+    const list = byId("habit-list");
+    list.replaceChildren(...visible.map(habit => habitCard(habit, now)));
+    if (!visible.length) {
+        const message = !habits.length ? "Add your first habit above to start tracking." :
+            selectedFilter === "done" ? "No habits completed today yet." : "All caught up for today.";
+        const empty = element("div", "empty-habits", "");
+        const action = element("button", "empty-action", !habits.length ? "Add your first habit" :
+            selectedFilter === "done" ? "View pending habits" : "View all habits");
+        action.type = "button";
+        action.addEventListener("click", () => {
+            if (!habits.length) return byId("habit-name").focus();
+            const filter = selectedFilter === "done" ? "pending" : "all";
+            const control = byId("habit-filters").querySelector('[data-filter="' + filter + '"]');
+            control.click();
+            control.focus();
+        });
+        empty.append(element("p", "", message), action);
+        list.append(empty);
+    }
+    for (const button of byId("habit-filters").querySelectorAll("button")) {
+        button.setAttribute("aria-pressed", String(button.dataset.filter === selectedFilter));
+    }
+}
+function render(habits) {
+    const now = new Date();
+    if (byId("today")) byId("today").textContent = now.toLocaleDateString("en-IN", {dateStyle: "full"});
+    if (byId("habit-list")) renderList(habits, now);
+    if (!byId("done")) return;
+    const week = weeklyTotals(habits, now);
+    byId("done").textContent = week[6].count + "/" + habits.length;
+    const best = habits.reduce((n, habit) => Math.max(n, calculateStreak(habit.dates, now)), 0);
+    byId("best").textContent = best + (best === 1 ? " day" : " days");
+    const completed = week.reduce((n, day) => n + day.count, 0);
+    byId("rate").textContent = percentage(completed, 7 * habits.length) + "%";
+    renderChart(week, habits.length);
+}
+byId("habit-filters")?.addEventListener("click", event => {
+    const button = event.target.closest("button[data-filter]");
+    if (!button) return;
+    selectedFilter = button.dataset.filter;
+    refresh();
+});
 function changeHabits(edit, message) {
     try {
         const habits = readHabits();
@@ -120,20 +191,22 @@ byId("add-habit")?.addEventListener("submit", event => {
         return;
     }
     if (changeHabits(habits => habits.push({
-        id: crypto.randomUUID(), name, icon: "🌱", description: "", created: dayKey(), dates: []
-    }), name + " added.")) input.value = "";
+        id: Array.from(crypto.getRandomValues(new Uint32Array(4)), n => n.toString(16).padStart(8, "0")).join(""), name, icon: "🌱", description: "", created: dayKey(), dates: []
+    }), name + (selectedFilter === "done" ? " added to Pending." : " added."))) input.value = "";
     input.focus();
 });
 byId("habit-list")?.addEventListener("click", event => {
     const button = event.target.closest("button[data-action]");
     if (!button) return;
-    const id = button.closest("article").dataset.id;
+    const card = button.closest("article");
+    const id = card.dataset.id;
+    const name = card.querySelector("h3").textContent;
     if (button.dataset.action === "delete") {
-        if (!confirm("Delete this habit and its completion history?")) return;
+        if (!confirm("Delete “" + name + "” and its completion history?")) return;
         changeHabits(habits => {
             const index = habits.findIndex(h => h.id === id);
             if (index >= 0) habits.splice(index, 1);
-        }, "Habit deleted.");
+        }, name + " deleted.");
         byId("habit-name").focus();
     } else {
         changeHabits(habits => {
@@ -141,8 +214,9 @@ byId("habit-list")?.addEventListener("click", event => {
             if (!habit) return;
             const day = dayKey();
             habit.dates = habit.dates.includes(day) ? habit.dates.filter(d => d !== day) : [...habit.dates, day];
-        }, "Daily progress updated.");
-        byId("habit-list").querySelector('[data-id="' + CSS.escape(id) + '"] .complete-button')?.focus();
+        }, name + (button.getAttribute("aria-pressed") === "true" ? " moved to Pending." : " completed today."));
+        const remaining = byId("habit-list").querySelector('[data-id="' + CSS.escape(id) + '"] .complete-button');
+        (remaining || byId("habit-filters").querySelector('[aria-pressed="true"]')).focus();
     }
 });
 async function dailyQuote(day) {

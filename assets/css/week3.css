@@ -1,0 +1,22 @@
+.weekly-chart { margin-block: 1.5rem; padding: clamp(1rem, 3vw, 2rem); color: #213f33; background: #fff; border: 1px solid #d7e0d4; border-radius: 1rem; }
+.chart-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.chart-heading h2 { margin: 0; }
+#chart-range { color: #506755; font-size: .85rem; }
+#chart-bars { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: clamp(.2rem,1vw,1rem); }
+.chart-day { display: grid; justify-items: center; align-content: start; gap: .4rem; font-variant-numeric: tabular-nums; }
+.bar-track { display: flex; align-items: flex-end; overflow: hidden; width: min(65%, 3.2rem); height: 7.5rem; background: #edf1e9; border-radius: .45rem .45rem 0 0; }
+.bar-fill { width: 100%; background: #7da482; }
+.bar-value,.bar-label { font-size: clamp(.7rem, 2vw, .88rem); }
+.is-today .bar-track { outline: 2px solid #396347; outline-offset: 1px; }
+.is-today .bar-fill { background: #376746; }
+.today-label { color: #285738; font-size: .67rem; font-weight: 700; }
+#habit-filters { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0; }
+#habit-filters button { cursor: pointer; border: 1px solid #b7cbb8; background: white; color: #284a33; border-radius: 2rem; padding: .55rem .9rem; font: inherit; }
+#habit-filters button[aria-pressed="true"] { background: #285b40; color: white; border-color: #285b40; font-weight: 650; }
+.chart-button { display: grid; justify-items: center; align-content: start; gap: .4rem; width: 100%; min-width: 0; min-height: 44px; padding: .4rem 0; border: 0; border-radius: .4rem; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.chart-button[aria-pressed="true"] { background: #eef4e8; }
+#chart-detail { margin: .8rem 0 0; padding-top: .8rem; border-top: 1px solid #d7e0d4; font-size: .9rem; }
+.empty-habits { grid-column: 1 / -1; padding: .25rem 1rem 1rem; border: 1px dashed #afc4ac; border-radius: .75rem; }
+.empty-action { color: #245738; background: transparent; border: 0; text-decoration: underline; padding: .4rem 0; cursor: pointer; font: inherit; }
+#habit-status { overflow-wrap: anywhere; }
+.habit-actions button, .form-row button, #habit-filters button, .empty-action { min-height: 44px; }

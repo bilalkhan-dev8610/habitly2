@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/week2.css">
     <script defer src="assets/js/habitly.js"></script>
+    <link rel="stylesheet" href="assets/css/week3.css">
 </head>
 <body>
 
@@ -49,8 +50,9 @@
 
                     <article class="stat-card">
                         <div class="stat-icon">📈</div>
-                        <p class="stat-title">Completion</p>
+                        <p class="stat-title">This Week</p>
                         <h3 id="rate">—</h3>
+                        <p class="stat-description">Last 7 days, including today</p>
                     </article>
 
                     <article class="stat-card">
@@ -59,6 +61,15 @@
                         <h3 id="done">—</h3>
                     </article>
                 </div>
+            </section>
+
+            <section class="weekly-chart" aria-labelledby="chart-title">
+                <div class="chart-heading">
+                    <h2 id="chart-title">Weekly completion</h2>
+                    <span id="chart-range"></span>
+                </div>
+                <ol id="chart-bars" aria-label="Daily habit completion over the last seven days"></ol>
+                <p id="chart-detail" aria-live="polite"></p>
             </section>
         </div>
     </main>
